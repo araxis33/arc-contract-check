@@ -94,7 +94,14 @@
     return { cls: 'ok', parts: ['No proxy and no owner() found: ', ['strong', 'the code at this address is fixed'], ' and has no single obvious controller.'] };
   }
 
+  function idleReceipt(message){
+    window.dtSlip?.('Contract check','Arc',[['Code','—'],['Proxy','—']],[['Owner','—'],['Upgrade authority','—'],['Block','—']],message,null,'Read-only check · not an audit');
+  }
+  idleReceipt('Ready to check');
   function renderVerdict(r) {
+    window.dtSlip?.(short(r.address),'Arc',[['Code',r.kind==='contract'?'Found':'None'],['Proxy',r.proxy?patternName(r.proxy.pattern):r.kind==='contract'?'Not found':'—']],
+      [['Code size',r.codeSize!=null?r.codeSize+' bytes':'—'],['Block',String(r.block)],['Upgrade authority',r.upgradeAuthority?'See report':'Not identified']],
+      'Read verdict ↓','#report','Detection has limits · not an audit');
     var v = verdictFor(r), box = $('verdict');
     box.className = 'verdict ' + v.cls;
     box.textContent = '';
@@ -261,6 +268,7 @@
   // --- checking an address -------------------------------------------------------------------------
 
   function showError(text) {
+    idleReceipt('No new result');
     $('err').textContent = text;
     $('err').hidden = false;
   }
@@ -276,6 +284,7 @@
     var btn = $('check');
     btn.disabled = true;
     btn.textContent = 'Reading…';
+    idleReceipt('Reading…');
     try { history.replaceState(null, '', '?address=' + address.toLowerCase()); } catch (e) { /* file:// */ }
 
     rpc('eth_blockNumber', []).then(function (b) {

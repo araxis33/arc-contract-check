@@ -1,8 +1,10 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<link rel="icon" href="mark.svg" type="image/svg+xml">
+<script src="theme.js?v=7" data-home="https://deftools.xyz/"></script>
 <meta charset="utf-8">
-<script src="theme.js"></script>
+
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Arc Contract Check — who can change this contract?</title>
 <meta name="description" content="Paste a contract address on Arc mainnet and see whether its code can be replaced, and by whom: a single key, a Safe with its threshold, or a timelock with its delay. Record what you saw onchain, so a later change is visible to everyone.">
@@ -12,7 +14,7 @@
 <meta name="twitter:card" content="summary">
 <meta name="twitter:creator" content="@Def7771">
 <meta name="theme-color" content="#0a0e1c">
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%233b6eff'/%3E%3Cpath d='M9 16.5l4.5 4.5L23 11.5' fill='none' stroke='%23fff' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+
 <style>
 :root{
   --bg:#0a0e1c; --bg2:#0d1226; --card:#111730;
@@ -104,9 +106,13 @@ footer{border-top:1px solid var(--border); margin-top:30px; padding:22px 0 40px;
   .fact{grid-template-columns:1fr}
 }
 </style>
-<link rel="stylesheet" href="wayfind.css">
+
+<link rel="stylesheet" href="wayfind.css?v=7">
+<link rel="stylesheet" href="receipt.css?v=7">
+<script src="receipt.js?v=7"></script>
+<script>if (!window.dtSlip) document.documentElement.classList.add("no-slip");</script>
 </head>
-<body>
+<body data-page="contract">
 
 <header>
   <div class="wrap head-in">
@@ -120,18 +126,46 @@ footer{border-top:1px solid var(--border); margin-top:30px; padding:22px 0 40px;
 
 <main class="wrap">
 
-  <div class="hero">
-    <h1>Who can change this contract?</h1>
-    <p class="sub">Paste a contract address on Arc mainnet. The page reads the chain from your browser
-      and tells you whether the code behind that address can be replaced, and who holds that power:
-      one key, a multisig, or a timelock. Then you can pin what you saw onchain, so if it ever changes,
-      the difference is visible to everyone.</p>
-    <div class="stamp" id="stamp"><span class="dot stale"></span>Connecting to Arc mainnet&hellip;</div>
-  </div>
-
-  <section>
-    <div class="panel">
-      <form class="row" id="form" autocomplete="off">
+<div class="worktop">
+  <div class="drawing" aria-hidden="true"><svg class="dial" viewBox="-300 -300 600 600" fill="none" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+ <defs>
+  <pattern id="draftGrid" patternUnits="userSpaceOnUse" width="24" height="24"><path d="M24 0H0v24" stroke="white" opacity=".19"/></pattern>
+  <pattern id="draftTone" patternUnits="userSpaceOnUse" width="4" height="4"><circle cx="1" cy="1" r=".78" fill="white"/></pattern>
+  <linearGradient id="blueprint" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#246dff"/><stop offset=".54" stop-color="#134cf9"/><stop offset="1" stop-color="#062cb4"/></linearGradient>
+  <linearGradient id="radialArm" x1=".12" y1="0" x2=".5" y2="1"><stop stop-color="#a6ffff" stop-opacity=".9"/><stop offset=".57" stop-color="#8ee9ff" stop-opacity=".14"/><stop offset="1" stop-color="#7eccff" stop-opacity="0"/></linearGradient>
+  <g id="ping"><circle r="4" fill="currentColor"/><circle r="8" stroke="currentColor" stroke-width="1.4" opacity=".55"/><circle r="12" stroke="currentColor" stroke-width=".8" opacity=".4"/></g>
+  <path id="cal" d="M-5 0H5M0-5V5" stroke="currentColor" stroke-width="1.4"/>
+ </defs>
+ <g stroke="currentColor">
+  <circle r="281.5" stroke-width=".85" opacity=".26"/>
+  <circle r="273.5" stroke-width="3" stroke-dasharray="1 6" opacity=".35"/>
+  <circle r="249" stroke-width="1" opacity=".5"/>
+  <circle r="242" stroke-width="7.5" pathLength="360" stroke-dasharray=".18 1.82" opacity=".6"/>
+  <circle r="242" stroke-width="13" pathLength="360" stroke-dasharray=".46 14.54"/>
+ </g>
+ <circle r="228" fill="url(#blueprint)"/>
+ <circle r="228" fill="url(#draftGrid)"/>
+ <g stroke="white" stroke-width=".95" opacity=".47">
+  <circle r="218" stroke-width="1"/>
+  <circle r="205" stroke-width="6" pathLength="360" stroke-dasharray=".23 1.77"/>
+  <circle r="185"/><circle r="151"/><circle r="118"/><circle r="76"/>
+  <path d="M-218 0H218 M0 -218V218M-154 -154 154 154M-154 154 154 -154M-201 84 201 -84M-201 -84 201 84" stroke-dasharray="4 5"/>
+ </g>
+ <g transform="rotate(-10)">
+  <path d="M0 0 -166 -156a228 228 0 0 0 -56 208Z" fill="url(#radialArm)"/>
+  <path d="M0 0 -166 -156a228 228 0 0 0 -56 208Z" fill="url(#draftTone)" opacity=".21"/>
+  <path d="M0 0 -167 -157" stroke="#c4ffff" stroke-width="2"/>
+ </g>
+ <g color="#b2fffe"><use href="#ping" x="-174" y="-81"/><use href="#ping" x="127" y="140"/><use href="#ping" x="115" y="-149"/></g>
+ <g color="#fff"><use href="#cal" x="-194" y="44"/><use href="#cal" x="-112" y="159"/><use href="#cal" x="146" y="52"/><use href="#cal" x="73" y="-179"/></g>
+ <use href="#cal" x="-254" y="104"/><use href="#cal" x="-245" y="-118"/>
+ <g fill="currentColor"><circle cx="-186" cy="166" r="3.7"/><circle cx="-241" cy="-60" r="3"/><circle cx="138" cy="-208" r="4"/></g>
+</svg></div>
+  <div class="working">
+    <div class="worktag"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 8l-5 4 5 4m10-8 5 4-5 4M14 4l-4 16"/></svg>Arc · Mainnet</div>
+    <h1 >Arc <span>Contract Check</span></h1>
+    <div class="dt-description">Check who can change a contract on Arc. Read the proxy, owner and upgrade permissions before recording a snapshot.</div>
+          <form class="row" id="form" autocomplete="off">
         <input type="text" id="addr" placeholder="0x… contract address on Arc" spellcheck="false" aria-label="Contract address">
         <button class="go" id="check" type="submit">Check</button>
       </form>
@@ -141,8 +175,11 @@ footer{border-top:1px solid var(--border); margin-top:30px; padding:22px 0 40px;
         <button type="button" id="sample-log" hidden>this page's own log contract</button>
       </div>
       <div class="err" id="err" hidden></div>
-    </div>
-  </section>
+    <div class="stamp" id="stamp"><span class="dot stale"></span>Connecting to Arc mainnet&hellip;</div>
+
+  </div>
+  <aside class="workpaper" aria-label="Summary"><div class="ticket" id="toolSlip" role="status" aria-atomic="true"></div></aside>
+</div>
 
   <section id="report" hidden>
     <div class="verdict" id="verdict"></div>
@@ -182,6 +219,6 @@ footer{border-top:1px solid var(--border); margin-top:30px; padding:22px 0 40px;
 <script src="deployment.js"></script>
 <script src="check.js"></script>
 <script src="wallet.js"></script>
-<script src="app.js"></script>
+<script src="app.js?v=7"></script>
 </body>
 </html>
