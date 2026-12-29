@@ -38,7 +38,8 @@
     const account = header.querySelector('.top-inner > .row');
     const primary = [['','Home'],['https://aero.deftools.xyz/','Aero Radar'],['markets.html','Markets'],
       ['stocks.html','Stock Check'],['thesis.html','Thesis'],['check.html','Token Check']];
-    const more = [['guard.html','Pool Guard'], ['shield.html','Shield'], ['arc.html','Arc fees & pools'],
+    const more = [['https://night.deftools.xyz','Night Shift'],
+      ['guard.html','Pool Guard'], ['shield.html','Shield'], ['arc.html','Arc fees & pools'],
       ['https://check.deftools.xyz/','Arc Contract Check'],['navigator.html','Niche Navigator'],
       ['directory.html','App directory'], ['kit/','Free kit'],['https://base.org/','Base.org ↗']];
     const route = href => new URL(href, location.href).href.split(/[?#]/)[0].replace(/index\.html$/, '');
@@ -53,7 +54,7 @@
       <div class="dt-nav" role="navigation" aria-label="Main">${links(primary)}</div>
       <details class="dt-menu">
         <summary aria-label="All tools"><span>All tools ${svg('M6 9l6 6 6-6')}</span>${svg('M2 8h20M2 16h20')}</summary>
-        <div class="dt-pop"><div class="dt-local"></div><div class="dt-small">${links(primary)}</div>${links(more)}</div>
+        <div class="dt-pop"><div class="dt-small">${links(primary)}</div>${links(more)}<div class="dt-local"></div></div>
       </details>
       <nav class="dt-support" aria-label="Support"></nav>
       <button type="button" id="theme-btn" class="theme-btn"></button>
@@ -67,7 +68,7 @@
       header.querySelector('.dt-support').after(account);
       const pill = account.querySelector('.pill');
       const label = document.querySelector('.worktag');
-      const narrow = matchMedia('(max-width:1120px)');
+      const narrow = matchMedia('(max-width:1400px)');
       function placeNetwork() {
         if (narrow.matches) label.after(pill);
         else account.prepend(pill);
@@ -87,6 +88,10 @@
     }
     placeSupport();
     compact.addEventListener('change', placeSupport);
+    // Reopen at the first tool even after scrolling to the page-specific links.
+    menu.addEventListener('toggle', () => {
+      if (!menu.open) menu.querySelector('.dt-pop').scrollTop = 0;
+    });
     menu.addEventListener('click', e => { if (e.target.closest('a')) menu.open = false; });
     document.addEventListener('click', e => { if (!menu.contains(e.target)) menu.open = false; });
     document.addEventListener('focusin', e => { if (!menu.contains(e.target)) menu.open = false; });
